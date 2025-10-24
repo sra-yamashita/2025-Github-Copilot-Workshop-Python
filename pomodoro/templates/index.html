@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="status-area">
+            <span id="status-label">作業中</span>
+        </div>
+        <div class="progress-area">
+            <svg id="progress-circle" width="220" height="220">
+                <defs>
+                    <linearGradient id="bar-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#a18cd1" />
+                        <stop offset="100%" stop-color="#fbc2eb" />
+                    </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="100" stroke="#eee" stroke-width="16" fill="none" />
+                <circle id="progress-bar" cx="110" cy="110" r="100" stroke="url(#bar-gradient)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
+            </svg>
+            <div id="timer-display">25:00</div>
+        </div>
+        <div class="controls">
+            <button id="start-btn" class="circle-btn"><span class="material-icons">play_arrow</span></button>
+            <button id="reset-btn" class="circle-btn"><span class="material-icons">refresh</span></button>
+        </div>
+        <div class="today-progress card">
+            <div class="progress-title">今日の進捗</div>
+            <div class="progress-items">
+                <div class="progress-item">
+                    <span class="label">完了回数</span>
+                    <span id="rounds-done" class="value">0</span>
+                </div>
+                <div class="progress-item">
+                    <span class="label">集中時間</span>
+                    <span id="focus-minutes" class="value">0</span>分
+                </div>
+            </div>
+        </div>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </div>
+    <script src="/static/js/timer.js"></script>
+</body>
+</html>
